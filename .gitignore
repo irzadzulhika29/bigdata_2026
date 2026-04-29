@@ -1,0 +1,21 @@
+# Environment
+.env
+
+# Docker volumes
+postgres_data/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset (ukuran besar, unduh via downloader.py)
+data/dataset/
+
+# Claude
+.claude
+
+# Java JARs (ukuran besar)
+jars/*.jar
