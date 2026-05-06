@@ -137,6 +137,31 @@ services:
       minio-init:
         condition: service_completed_successfully
 
+  # 5. Stakeholder Dashboard API + Web
+  # Serve single-page dashboard dan endpoint JSON langsung dari FastAPI
+  dashboard:
+    build:
+      context: ./dashboard
+    container_name: bigdata-dashboard
+    ports:
+      - "${DASHBOARD_PORT:-8100}:8100"
+    environment:
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT:-http://minio:9000}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin}
+      - MINIO_BUCKET_SILVER=${MINIO_BUCKET_SILVER:-silver}
+      - MINIO_BUCKET_GOLD=${MINIO_BUCKET_GOLD:-gold}
+      - DUCKDB_S3_REGION=${DUCKDB_S3_REGION:-us-east-1}
+      - DASHBOARD_PORT=${DASHBOARD_PORT:-8100}
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8100"]
+    volumes:
+      - ./dashboard/app:/app/app
+    networks:
+      - bigdata-net
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+
 # Jaringan internal yang menghubungkan semua service di atas
 networks:
   bigdata-net:

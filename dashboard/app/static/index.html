@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Dashboard</h1>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="kpi-grid" id="kpi-grid">
+          <article class="metric card">
+            <span class="metric-label">Total Revenue</span>
+            <strong id="kpi-revenue">-</strong>
+          </article>
+          <article class="metric card">
+            <span class="metric-label">Invoices</span>
+            <strong id="kpi-invoices">-</strong>
+          </article>
+          <article class="metric card">
+            <span class="metric-label">Customers</span>
+            <strong id="kpi-customers">-</strong>
+          </article>
+          <article class="metric card accent">
+            <span class="metric-label">Churn Rate</span>
+            <strong id="kpi-churn">-</strong>
+          </article>
+          <div class="metric filter-metric card">
+            <label class="filter-row" for="period-select">
+              <span>Year</span>
+              <select id="period-select" aria-label="Select analysis window"></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-grid">
+          <article class="panel card sales-trend-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Sales Performance</p>
+                <h2>Yearly Sales Trend</h2>
+              </div>
+              <span class="panel-note">Full history 2015-2025</span>
+            </div>
+            <div class="chart-frame">
+              <svg id="yearly-sales-chart" viewBox="0 0 720 280" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="subsection-heading">
+              <div>
+                <p class="eyebrow">Commercial Mix</p>
+                <h3>Category / Brand Performance</h3>
+              </div>
+              <span class="panel-note">Active analysis window</span>
+            </div>
+            <div class="mix-grid">
+              <div class="mix-panel">
+                <div class="mix-title-row">
+                  <span class="metric-label">Top Categories</span>
+                </div>
+                <div class="mix-chart-frame">
+                  <svg id="category-performance-chart" viewBox="0 0 320 250" preserveAspectRatio="none"></svg>
+                </div>
+              </div>
+              <div class="mix-panel">
+                <div class="mix-title-row">
+                  <span class="metric-label">Top Brands</span>
+                </div>
+                <div id="brand-performance" class="mix-list mix-list-fixed"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Sales Performance</p>
+                <h2>Top Products</h2>
+              </div>
+              <span class="panel-note">Revenue leaderboard for active window</span>
+            </div>
+            <div id="top-products" class="list-table list-table-scroll"></div>
+            <div class="subsection-heading compact-gap">
+              <div>
+                <p class="eyebrow">Store Mix</p>
+                <h3>Revenue by Store</h3>
+              </div>
+            </div>
+            <div class="chart-frame compact">
+              <svg id="store-revenue-chart" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-grid secondary">
+          <article class="panel card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">RFM Segmentation</p>
+                <h2>Customer Segment Distribution</h2>
+                <p class="section-meta">Reference date: <span id="rfm-reference-date">-</span></p>
+              </div>
+              <span class="panel-note">Champions, At Risk, Promising, Lost</span>
+            </div>
+            <div class="chart-frame compact">
+              <svg id="rfm-chart" viewBox="0 0 520 280" preserveAspectRatio="none"></svg>
+            </div>
+          </article>
+
+          <article class="panel card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Churn Prediction</p>
+                <h2>Risk Signal</h2>
+                <p class="section-meta">Reference date: <span id="churn-reference-date">-</span></p>
+              </div>
+              <span class="panel-note">Predicted active vs churn</span>
+            </div>
+            <div class="split-visual">
+              <div class="chart-frame compact donut-wrap">
+                <svg id="churn-donut" viewBox="0 0 280 280" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+              <div class="risk-summary">
+                <div class="risk-card">
+                  <span class="metric-label">Avg Churn Probability</span>
+                  <strong id="avg-churn-probability">-</strong>
+                </div>
+                <div class="risk-card">
+                  <span class="metric-label">Customers At Risk</span>
+                  <strong id="at-risk-customers">-</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="status-bar">
+          <div id="loading-state" class="status-chip">Loading dashboard data...</div>
+          <div id="error-state" class="status-chip error hidden"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Source: Silver `integrated_sales` + Gold `rfm_segments` and `churn_predictions`</span>
+        <span id="refresh-time">Refresh time: -</span>
+      </footer>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+  </html>
