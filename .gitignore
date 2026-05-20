@@ -19,3 +19,5 @@ data/dataset/
 
 # Java JARs (ukuran besar)
 jars/*.jar
+
+node_modules/
